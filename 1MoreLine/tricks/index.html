@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1417">
+<title>Trick preview · 0 Days Crash-Free</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1417;color:#fafaf7;font:16px/1.45 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,1080px);padding:24px 0}
+header,footer,nav{padding-inline:clamp(16px,4vw,36px)}
+header{margin-bottom:20px}
+b{color:#ffd128;letter-spacing:.13em;font-size:12px}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.04;margin:6px 0}
+video{background:#050708;display:block;width:100%;aspect-ratio:16/9;max-height:80svh}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:18px 0}
+button{border:1px solid #3c464a;background:#192226;color:inherit;border-radius:6px;font:inherit;font-weight:600;font-size:14px;padding:12px 8px;cursor:pointer;text-align:left}
+button span{color:#ffd128;margin-right:6px;font-variant-numeric:tabular-nums;font-size:12px}
+button:active{border-color:#ffd128}
+footer{color:#abb9bf;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a{color:#f9f9f7}
+@media (orientation:landscape) and (max-height:550px){main{padding:0}header{display:none}video{height:100svh;max-height:none}footer{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>0 DAYS CRASH-FREE</b><h1>Timber Run / Trick preview</h1></header>
+<video src="tricks.mp4" controls playsinline muted preload="metadata" aria-label="Four first-person dirt jumps on Timber Run"></video>
+<nav aria-label="Jump to trick">
+<button data-start="0"><span>01</span>360</button>
+<button data-start="2.634"><span>02</span>Flatspin 360</button>
+<button data-start="5.267"><span>03</span>Oppo barspin</button>
+<button data-start="7.9"><span>04</span>Oppo tailwhip</button>
+</nav>
+<footer><span>720p · 10.5 seconds · No audio</span><a href="tricks.mp4">Open MP4 directly</a></footer>
+</main>
+<script>
+const player=document.querySelector('video')
+for(const button of document.querySelectorAll('button')){
+ button.onclick=()=>{
+  player.currentTime=Number(button.dataset.start)
+  player.play().catch(()=>{player.controls=true})
+ }
+}
+</script>
+</body>
+</html>

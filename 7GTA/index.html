@@ -7,8 +7,8 @@
   <title>GTA VII · Winter Drift</title>
   <link rel="icon" href="./icon.svg">
   <link rel="preload" href="./assets/winter-o8g-jCBT.png" as="image">
-  <script type="module" crossorigin src="./assets/index-B86D87ez.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-RPJPHG7F.css">
+  <script type="module" crossorigin src="./assets/index-BA64iPVL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DqB_k8F8.css">
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,7 @@
   </section>
   <section id="hud" hidden>
     <div id="route" hidden><svg id="bearing" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 16 3 21Z" stroke="none" fill="currentColor"/></svg><span></span></div>
-    <div id="record">BEST DRIFT <b>0</b><span id="calls"></span></div>
+    <div id="record">BEST DRIFT <b>0</b><span id="calls"></span><div id="heat" hidden></div></div>
     <div id="streak"><div id="chain"></div><div id="bonus" hidden></div><div id="smash" hidden></div></div>
     <canvas id="map" width="320" height="320"></canvas>
     <div id="dash">
@@ -76,7 +76,7 @@
   </nav>
   <dialog id="guide">
     <h1>Controls</h1>
-    <p>Drift within 1.5 m of an object and clear it without contact for <strong>+100 to +300</strong>. Closer passes pay more. Straighten out to bank your streak before a crash.</p>
+    <p>Drift within 1.5 m for <strong>+100 to +300</strong>. Straighten out to bank it. Police chase you after three object hits or one pedestrian hit.</p>
     <div class="keys">
       <div><kbd>W A S D</kbd> or <kbd>↑ ← ↓ →</kbd> Move / drive</div>
       <div><kbd>F</kbd> Enter / exit a stopped car</div>
@@ -103,6 +103,20 @@
     <p class="fuel-tip"><strong>OKKO</strong> · The Porsche starts with 60 seconds of fuel. Stop by a pump and release both pedals to fill up.</p>
     <div class="buttons"><button class="primary" id="resume">Back</button><button class="glass" id="reset" hidden>Reset lot</button></div>
     <small>Unofficial fan game · 7GTA</small>
-  </dialog>
+  </dialog>
+  <section id="ending" hidden>
+    <button id="busted"><span>Balubusted!</span><small>Click to continue</small></button>
+    <div id="birthday" role="dialog" aria-modal="true" aria-labelledby="greeting" hidden>
+      <div id="confetti" aria-hidden="true"></div>
+      <div class="invitation">
+        <h2 id="greeting">happy birthday! <span>🪇</span></h2>
+        <p>Do another run?</p>
+        <div class="buttons">
+          <button id="again" class="primary">Yes, let's go!</button>
+          <button id="menu" class="glass">Main menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

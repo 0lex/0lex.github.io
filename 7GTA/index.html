@@ -6,11 +6,33 @@
   <meta name="theme-color" content="#121328">
   <title>GTA VII · Winter Drift</title>
   <link rel="icon" href="./icon.svg">
-  <link rel="preload" href="./assets/winter-o8g-jCBT.png" as="image">
-  <script type="module" crossorigin src="./assets/index-DU5GdlfV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D9OgkziV.css">
+  <link rel="preload" href="./assets/winter-o8g-jCBT.png" as="image">
+  <script type="module" crossorigin src="./assets/index-DNkHs2iS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-yvPHfI.css">
 </head>
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="run-icon" viewBox="0 0 32 32">
+      <circle cx="21" cy="5" r="3" fill="currentColor" stroke="none"/>
+      <path d="M5 14l5-5 8 2-4 8 6 3-2 7m-2-9-6 6H3m14-15 5 5 6-2" stroke-width="3.1"/>
+    </symbol>
+    <symbol id="gas-icon" viewBox="0 0 32 32">
+      <g transform="rotate(18 18 16)" stroke-width="2.3">
+        <rect x="12" y="3" width="13" height="26" rx="3"/>
+        <path d="M16.5 8v15m4-15v15M7 6v9m-4-4v8"/>
+      </g>
+    </symbol>
+    <symbol id="brake-icon" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="10"/>
+      <path d="M6 6a14 14 0 0 0 0 20M26 6a14 14 0 0 1 0 20M16 11v6m0 4v.1" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="drift-icon" viewBox="0 0 32 32">
+      <g transform="rotate(-12 16 11)">
+        <path d="M5 12l2-2 2-5q.5-1 2-1h10q1.5 0 2 1l2 5 2 2v5H5ZM7 10h18M8 17v2m16-2v2M9 13.5h2m10 0h2"/>
+      </g>
+      <path d="M10 22c9 2-10 4-2 8m14-10c10 3-10 5-2 9" stroke-width="2.3"/>
+    </symbol>
+  </svg>
   <canvas id="scene" aria-label="Veles Mall parking lot"></canvas>
   <div id="tape"></div>
   <section id="cover">
@@ -29,9 +51,13 @@
     <div id="action"></div>
     <div id="tips"></div>
     <div id="pad">
-      <div id="directions"><button data-key="KeyW">▲</button><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div>
-      <div id="pedals"><button data-key="Space">Drift</button><button data-key="KeyS">Brake</button><button data-key="KeyW">Gas</button></div>
-      <button id="sprint" data-key="ShiftLeft">Run</button>
+      <div id="stick" role="group" aria-label="Movement and steering joystick"><div id="grip"></div></div>
+      <div id="pedals">
+        <button data-key="Space" aria-label="Drift"><svg aria-hidden="true"><use href="#drift-icon"/></svg></button>
+        <button data-key="KeyS" aria-label="Brake or reverse"><svg aria-hidden="true"><use href="#brake-icon"/></svg></button>
+        <button data-key="KeyW" aria-label="Accelerate"><svg aria-hidden="true"><use href="#gas-icon"/></svg></button>
+      </div>
+      <button id="sprint" aria-label="Sprint" data-key="ShiftLeft"><svg aria-hidden="true"><use href="#run-icon"/></svg></button>
     </div>
   </section>
   <nav>
@@ -52,9 +78,17 @@
       <div><kbd>R</kbd> Reset parking lot</div>
       <div><kbd>Esc</kbd> Pause / resume</div>
     </div>
-    <p class="mobile">Walk with the arrows and tap the car name to enter. Steer with your left thumb. Slide your right thumb from Gas to Drift and back to Gas to recover. Hold Brake to stop or reverse. Drag to look around.</p>
+    <div class="mobile">
+      <p>Drag the stick to walk or steer. Tap a car’s name to get in. Slide from the pedal to the skidding car to drift, then back to recover.</p>
+      <div class="legend">
+        <span><svg><use href="#run-icon"/></svg> Sprint</span>
+        <span><svg><use href="#gas-icon"/></svg> Accelerate</span>
+        <span><svg><use href="#brake-icon"/></svg> Brake / reverse</span>
+        <span><svg><use href="#drift-icon"/></svg> Drift</span>
+      </div>
+    </div>
     <div class="buttons"><button class="primary" id="resume">Back</button><button class="glass" id="reset" hidden>Reset lot</button></div>
     <small>Unofficial fan game · 7GTA</small>
-  </dialog>
+  </dialog>
 </body>
 </html>

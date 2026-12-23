@@ -7,8 +7,8 @@
   <title>GTA VII · Winter Drift</title>
   <link rel="icon" href="./icon.svg">
   <link rel="preload" href="./assets/winter-o8g-jCBT.png" as="image">
-  <script type="module" crossorigin src="./assets/index-C07m3a73.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C2HjsEFB.css">
+  <script type="module" crossorigin src="./assets/index-DU5GdlfV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9OgkziV.css">
 </head>
 <body>
   <canvas id="scene" aria-label="Veles Mall parking lot"></canvas>
@@ -22,10 +22,10 @@
     <p id="error" role="alert"></p>
   </section>
   <section id="hud" hidden>
-    <div id="record">BEST DRIFT <b>0</b></div>
-    <div id="chain"></div>
+    <div id="record">BEST DRIFT <b>0</b><span id="calls"></span></div>
+    <div id="streak"><div id="chain"></div><div id="bonus" hidden></div></div>
     <canvas id="map" width="320" height="320"></canvas>
-    <div id="dash"><span id="model"></span><div><b id="speed"></b> KM/H</div><div id="meter"><div></div></div></div>
+    <div id="dash"><span id="model"></span><div><span id="drive"></span> <b id="speed"></b> KM/H</div><div id="meter"><div></div></div></div>
     <div id="action"></div>
     <div id="tips"></div>
     <div id="pad">
@@ -35,23 +35,24 @@
     </div>
   </section>
   <nav>
+    <button class="glass" id="camera" aria-label="Switch driving camera" title="Camera (C)" hidden><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
     <button class="glass" id="audio" aria-label="Mute" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
     <button class="glass" id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
     <button class="glass help" id="pause" aria-label="Pause" title="Pause (Esc)" hidden><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
   </nav>
   <dialog id="guide">
     <h1>Controls</h1>
-    <p>Pick a car. Hold the handbrake as you turn, then straighten out to bank your drift. A crash ends the streak.</p>
+    <p>Drift within 1.5 m of an object and clear it without contact for <strong>+100 to +300</strong>. Closer passes pay more. Straighten out to bank your streak before a crash.</p>
     <div class="keys">
       <div><kbd>W A S D</kbd> or <kbd>↑ ← ↓ →</kbd> Move / drive</div>
       <div><kbd>F</kbd> Enter / exit a stopped car</div>
       <div><kbd>Shift</kbd> Sprint on foot</div>
-      <div><kbd>Space</kbd> Handbrake</div>
+      <div><kbd>Space</kbd> Handbrake <kbd>C</kbd> Driving camera</div>
       <div><kbd>Drag</kbd> Look around <kbd>Wheel</kbd> Zoom on foot</div>
       <div><kbd>R</kbd> Reset parking lot</div>
       <div><kbd>Esc</kbd> Pause / resume</div>
     </div>
-    <p class="mobile">Use the arrows to walk and tap the car prompt to get in. Hold Gas with a steering arrow and tap Drift. Hold Brake to stop or reverse. Drag to look around.</p>
+    <p class="mobile">Walk with the arrows and tap the car name to enter. Steer with your left thumb. Slide your right thumb from Gas to Drift and back to Gas to recover. Hold Brake to stop or reverse. Drag to look around.</p>
     <div class="buttons"><button class="primary" id="resume">Back</button><button class="glass" id="reset" hidden>Reset lot</button></div>
     <small>Unofficial fan game · 7GTA</small>
   </dialog>

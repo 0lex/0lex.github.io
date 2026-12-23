@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#10172e">
   <title>3 AM Cat · Christmas Mischief</title>
   <link rel="icon" href="./cat.svg">
-  <script type="module" crossorigin src="./assets/index-C8VfCjKR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQHF-gaN.css">
+  <script type="module" crossorigin src="./assets/index-BziXOtaA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-fSKztwur.css">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -32,6 +32,10 @@
       <button class="glass round" id="pause" aria-label="Pause and controls"><svg><use href="#bars"/></svg></button>
     </div>
     <div id="effects"></div>
+    <div id="pace">
+      <div id="timer" class="glass" role="timer" hidden>1:30</div>
+      <div id="combo" hidden><span>Next crash <b>×2</b></span><i><u></u></i></div>
+    </div>
     <div id="bedStatus" class="glass" hidden></div>
     <div id="dialogue" role="status" hidden></div>
     <div class="sleepMark" hidden>Z<span>z</span></div>
@@ -52,10 +56,13 @@
   <dialog id="pauseMenu">
     <img src="./cat.svg" alt="">
     <h2>Catnap</h2>
+    <div id="stars" role="img" hidden></div>
     <p id="objective">Knock everything off the table, climb both curtains and the tree, then turn on the TV and smash it.</p>
     <p id="guide">Walk through doors with WASD or arrows. Stop and press Space to jump to a nearby perch. Try the sofa, then the mantel! Press E to swat or use an object, M to meow. Drag to look around and scroll to zoom.</p>
     <button id="resume">Resume</button>
     <button id="reset">Start over</button>
+    <button id="zoomies">Zoomies · 90 s</button>
+    <p id="best"></p>
     <div id="saving" role="status"></div>
   </dialog>
   <dialog id="atlas" aria-labelledby="mapTitle">

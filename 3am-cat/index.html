@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#10172e">
+  <title>3 AM Cat · Christmas Mischief</title>
+  <link rel="icon" href="./cat.svg">
+  <script type="module" crossorigin src="./assets/index-ECLRnhTl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BKl2ghWS.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" fill="none"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M6 5h3v14H6zm9 0h3v14h-3z"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="4" cy="10" rx="2" ry="3" transform="rotate(-20 4 10)"/><ellipse cx="9" cy="6" rx="2" ry="3"/><ellipse cx="15" cy="6" rx="2" ry="3"/><ellipse cx="20" cy="10" rx="2" ry="3" transform="rotate(20 20 10)"/><path d="M5 18Q12 4 19 18Q20 23 14 21Q12 20 10 21Q4 23 5 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" fill="none" stroke-width="3.5"/></symbol>
+  </svg>
+  <canvas id="world" aria-label="3 AM Cat. Explore the room and break everything. Press Escape for controls."></canvas>
+  <div id="shade"></div>
+  <main id="hud" hidden>
+    <section class="glass meter" aria-label="Mischief score">
+      <img src="./cat.svg" alt="">
+      <div><small>Mischief</small><strong id="score">0</strong><span> pts</span></div>
+      <div class="count"><svg><use href="#paw"/></svg><b id="count">0 / 11</b></div>
+    </section>
+    <div id="menu">
+      <button class="glass round" id="sound" aria-label="Mute sound"><svg><use href="#volume"/></svg></button>
+      <button class="glass round" id="pause" aria-label="Pause and controls"><svg><use href="#bars"/></svg></button>
+    </div>
+    <div id="effects"></div>
+    <div id="hint" hidden><kbd>E</kbd><span></span></div>
+    <div class="glass keys">
+      <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span>
+      <span><kbd>E</kbd> Swat / Use</span><span><kbd>M</kbd> Meow</span>
+    </div>
+    <div id="touch">
+      <div id="stick" class="glass"><div></div></div>
+      <button class="glass round" id="meow" aria-label="Meow">Meow</button>
+      <button class="glass round" id="jump" aria-label="Jump"><svg><use href="#arrow"/></svg>Jump</button>
+      <button class="glass round" id="action" aria-label="Swat or use"><svg><use href="#paw"/></svg><span>Swat</span></button>
+    </div>
+  </main>
+  <dialog>
+    <img src="./cat.svg" alt="">
+    <h2>Catnap</h2>
+    <p id="objective">Knock everything off the table, climb both curtains and the tree, then turn on the TV and smash it.</p>
+    <p id="guide">Move with WASD or arrows. Jump with Space. Press E to swat or use nearby objects, M to meow. Drag to look around and scroll to zoom.</p>
+    <button id="resume">Resume</button>
+    <button id="reset">Start over</button>
+  </dialog>
+  <div id="loader">
+    <div class="mark"><img src="./cat.svg" alt=""><h1>3 AM <em>Cat</em></h1></div>
+    <div class="track"><div id="bar"></div></div>
+    <div id="message" role="status">Waking up…</div>
+  </div>
+</body>
+</html>

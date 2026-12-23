@@ -7,8 +7,8 @@
   <title>GTA VII · Winter Drift</title>
   <link rel="icon" href="./icon.svg">
   <link rel="preload" href="./assets/winter-o8g-jCBT.png" as="image">
-  <script type="module" crossorigin src="./assets/index-DmWum5fh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CqJ_8wuf.css">
+  <script type="module" crossorigin src="./assets/index-B86D87ez.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RPJPHG7F.css">
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,10 +44,18 @@
     <p id="error" role="alert"></p>
   </section>
   <section id="hud" hidden>
+    <div id="route" hidden><svg id="bearing" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 16 3 21Z" stroke="none" fill="currentColor"/></svg><span></span></div>
     <div id="record">BEST DRIFT <b>0</b><span id="calls"></span></div>
     <div id="streak"><div id="chain"></div><div id="bonus" hidden></div><div id="smash" hidden></div></div>
     <canvas id="map" width="320" height="320"></canvas>
-    <div id="dash"><span id="model"></span><div><span id="drive"></span> <b id="speed"></b> KM/H</div><div id="meter"><div></div></div></div>
+    <div id="dash">
+      <span id="model"></span><div><span id="drive"></span> <b id="speed"></b> KM/H</div>
+      <div id="meter"><div></div></div>
+      <div id="fuel" aria-label="Fuel remaining">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h13M5 21V4h10v17M6 11h8m1 2h2q1 0 1 2v2q0 3 2 3t2-3V9l-4-4m1 2v4h3"/></svg>
+        <div><i></i></div><b></b>
+      </div>
+    </div>
     <div id="action"></div>
     <div id="tips"></div>
     <div id="pad">
@@ -92,6 +100,7 @@
       <p>Smash one of each for a firework finale. Pink diamonds mark the types you still need.</p>
       <div id="list"></div>
     </div>
+    <p class="fuel-tip"><strong>OKKO</strong> · The Porsche starts with 60 seconds of fuel. Stop by a pump and release both pedals to fill up.</p>
     <div class="buttons"><button class="primary" id="resume">Back</button><button class="glass" id="reset" hidden>Reset lot</button></div>
     <small>Unofficial fan game · 7GTA</small>
   </dialog>

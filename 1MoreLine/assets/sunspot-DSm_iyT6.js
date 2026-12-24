@@ -1,0 +1,49 @@
+import{$ as e,$t as t,A as n,Et as r,Ft as i,H as a,Ht as o,L as s,N as c,Nt as l,O as u,Ot as d,R as f,Vt as p,W as m,_ as h,_t as g,an as _,b as v,bt as y,d as b,f as x,k as S,m as C,mt as w,nn as T,p as E,q as D,u as O,yt as k,z as A,zt as j}from"./unreal-Doxqm02W.js";var M=[`frame`,`body`,`lowers`,`cranks`,`pedalLeft`,`pedalRight`,`handLeft`,`handRight`],N=12,P=M.length+N;function F(){let r=[],i=(e,t)=>{let n=t.index?t.toNonIndexed():t;for(let e of Object.keys(n.attributes))e!==`position`&&n.deleteAttribute(e);n.setAttribute(`part`,new A(new Float32Array(n.attributes.position.count).fill(e),1)),r.push(n)},o=e=>{let n=M.indexOf(e);return{rod(e,t,r,a=r,o=6){let s=t.clone().sub(e),c=new D(a,r,s.length(),o,1,!0);c.applyQuaternion(new l().setFromUnitVectors(S(0,1,0),s.normalize()));let u=e.clone().lerp(t,.5);i(n,c.translate(u.x,u.y,u.z))},tube(e,t,r,a=1){i(n,u(e,t,r,6,a))},box(e,t,r,a){i(n,new f(t,r,a).translate(e.x,e.y,e.z))},wheel(e,r){let a=(t,r=0)=>i(n,t.rotateY(Math.PI/2).translate(e.x+r,e.y,e.z));a(new t(314,32,5,36)),a(new t(280,13,3,24)),a(new j(66,80,20),r),this.rod(e.clone().add(S(-38)),e.clone().add(S(38)),21);for(let t=0;t<3;t++){let n=t*Math.PI/3;this.rod(e.clone().add(S(r,72*Math.cos(n),72*Math.sin(n))),e.clone().add(S(r,-72*Math.cos(n),-72*Math.sin(n))),4,4,3)}}}},s=o(`frame`),c=o(`body`),d=o(`lowers`),p=o(`cranks`),m=x(0,-24,700),g=x(0,265,771);s.rod(C(480),C(605),34,25,8),s.tube([C(573),x(0,490,300),x(0,416,454),x(0,305,685),g],[27,25,23,22,22],7),s.tube([C(511),x(0,377,301),x(0,242,423),x(0,34,632),m],[33,32,31,29,27],7,1.1),s.rod(m,x(0,285,779),18,16),s.rod(m.clone().add(S(-48)),m.clone().add(S(48)),22),s.rod(x(0,281,778),x(0,364,809),14);for(let e of[-1,1]){let t=x(e*70,0,1090);s.tube([x(e*24,-24,700),x(e*35,-23,765),x(e*51,-13,893),t],[14,11,11,10],4,1.4),s.tube([x(9*e,250,766),x(e*43,216,813),x(e*55,137,919),t],[14,12,11,10],4,1.28)}s.tube([x(0,449,667),x(0,448,683),x(0,409,770),x(0,369,851),x(0,365,891),x(0,369,908),x(0,372,918)],[0,25,37,63,57,38,0],12,.4),s.box(x(-58,55,1040),23,46,46),s.rod(h.clone().add(S(-81)),h.clone().add(S(81)),12);for(let e of[-1,1])s.rod(m.clone().add(S(52,e*57)),h.clone().add(S(52,e*24)),4.5,4.5,4);s.wheel(h,-54),c.rod(C(451),C(480),28,32,8),c.rod(v.clone().add(S(0,-20)),v.clone().add(S(0,30)),21),c.rod(v,O,20);let _=O.clone().sub(S(0,-349,-565)),y=[S(0,-349,-565),S(74,-349,-565),S(137,-344,-561),S(245,-341,-551),S(311,-339,-545),S(385,-337,-539)],w=new k().compose(y[4],new l().setFromEuler(new e(0,-.091,.028,`YXZ`)),S(1,1,1));for(let e of[-1,1]){let t=t=>t.clone().add(_).multiply(S(e,1,1)),n=(e,n,r)=>t(S(e,n,r).applyMatrix4(w));c.tube(y.map(t),[16,15.5,13,12,16,16],6),c.rod(n(-95,-3,0),n(-120,-5,-47),13),c.rod(n(-88,-5,-47),n(-160,-5,-47),13),c.tube([n(-120,-4,-54),n(-83,-4,-63),n(-44,-4,-57),n(-23,-2,-65)],[8,6,5,4],3);let r=o(e<0?`handLeft`:`handRight`);r.rod(S(-36,3,-6),S(36,3,-6),31,29,8),r.rod(S(0,22,22),S(13,14,96),33,28,8);let i=t=>b(e*64,t,-34);c.rod(b(0,463,40),i(463),26,21),c.rod(i(190),i(484),18),d.rod(i(32),i(325),18.5,23),d.rod(i(36),b(e*64,0),18,15),d.tube([b(e*64,287,-34),b(e*59,336,1),b(e*31,362,26),b(0,364,29)],[17,13,12,12],4,.7),p.tube([S(68*e),x(e*70,-24,700-45*e).sub(m),x(e*72,-24,700-165*e).sub(m)],[16,12,11],2),o(e<0?`pedalLeft`:`pedalRight`).box(S(e*65),105,17,98)}p.rod(S(-79),S(79),11),i(M.indexOf(`cranks`),new j(40,60,20).rotateY(Math.PI/2).translate(52,0,0));for(let e=0;e<5;e++){let t=2*Math.PI*e/5;p.rod(S(52),S(52,47*Math.cos(t),47*Math.sin(t)),7,7,3)}d.rod(b(-88,0),b(88,0),13),d.box(b(-53,57,-56),23,48,31),d.wheel(E,-43);for(let e=0;e<N;e++)i(M.length+e,new a(1,1,2,6));return n(r)}var I=class{mesh;triangles;matrices=Array.from({length:P},()=>new k);at=new T;along=new T;size=new T;turn=new l;follow;constructor(e){let t=F();this.triangles=t.attributes.position.count/3,this.mesh=new y(t,new o({uniforms:{matrices:{value:this.matrices}},side:2,depthTest:!1,depthWrite:!1,transparent:!0,blending:5,blendEquation:104,blendSrc:201,blendDst:201,vertexShader:`
+        attribute float part; uniform mat4 matrices[${P}];
+        void main(){ gl_Position=projectionMatrix*viewMatrix*matrices[int(part+.5)]*vec4(position,1.); }
+      `,fragmentShader:`void main(){ gl_FragColor=vec4(1.,gl_FragCoord.z,0.,1.); }`})),this.mesh.frustumCulled=!1,this.follow=M.map((t,n)=>{let r=e.getObjectByName(t);if(!r)throw Error(`The bike has no part called `+t);return[r,this.matrices[n]]})}limb(e,t,n,i){let a=t.distanceTo(n);this.at.lerpVectors(t,n,.5),this.turn.setFromUnitVectors(r.DEFAULT_UP,this.along.subVectors(n,t).divideScalar(a||1)),this.matrices[M.length+e].compose(this.at,this.turn,this.size.set(i,(a+1.5*i)/3,i))}pose(e){for(let e=0;e<this.follow.length;e++){let[t,n]=this.follow[e];e>5&&t.updateWorldMatrix(!0,!1),n.copy(t.matrixWorld)}this.limb(0,e.head,e.eye,.135),this.limb(1,e.neck,e.chest,.14),this.limb(2,e.chest,e.pelvis,.135),this.limb(3,e.shoulders[0],e.shoulders[1],.075);for(let t=0;t<2;t++)this.limb(4+4*t,e.hips[t],e.knees[t],.085),this.limb(5+4*t,e.knees[t],e.ankles[t],.06),this.limb(6+4*t,e.shoulders[t],e.elbows[t],.062),this.limb(7+4*t,e.elbows[t],e.wrists[t],.05)}},L=1.75,R=1024,z=new T(0,1,0),B=new T,V={ahead:.5,aside:.6};function H(e,t,n){let r=Math.sin(e),i=-Math.cos(e),a=Math.hypot(t.x,t.z)||1,o=(r*t.x+i*t.z)/a,s=(r*t.z-i*t.x)/a,c=g.smoothstep(o,-.35,.45),l=V.ahead*c,u=-V.aside*c*g.clamp(2*s,-1,1);return n.set(-r*l+i*u,1,-i*l-r*u).normalize()}var U={shadeMap:{value:null},shadeMatrix:{value:new k},skyShade:{value:null},skyMatrix:{value:new k},shadeOn:{value:0},aloft:{value:0},grazing:{value:0}},W=`
+  uniform sampler2D shadeMap,skyShade; uniform mat4 shadeMatrix,skyMatrix; uniform float shadeOn,aloft,grazing;
+  vec2 shadeTaps(sampler2D map,vec2 uv,float r,float size){
+    vec2 sum=vec2(0.);
+    float lod=max(0.,log2(r*size*.55));
+    for(int i=0;i<14;i++){
+      float a=float(i)*2.39996;
+      vec2 q=uv+r*sqrt((float(i)+.5)/14.)*vec2(cos(a),sin(a));
+      if(min(min(q.x,q.y),min(1.-q.x,1.-q.y))>.005)sum+=textureLod(map,q,lod).rg;
+    }
+    return sum/14.;
+  }
+  // spread is how fast the edge softens per metre, least its width at a touch.
+  float shadeFrom(sampler2D map,mat4 m,vec3 at,float spread,float least,float size,float extra){
+    vec3 p=(m*vec4(at,1.)).xyz*.5+.5;
+    float box=${(2*L).toFixed(2)},far=max(0.,p.z*box)*spread/box;
+    if(max(abs(p.x-.5),abs(p.y-.5))>.5+far||p.z<0.)return 0.;
+    vec2 seen=shadeTaps(map,p.xy,max(far*.6,least/box),size);
+    if(seen.r<.002)return 0.;
+    // Ground nearer to the light than the bike gets no shadow of it.
+    float gap=(p.z-seen.g/seen.r)*box;
+    return shadeTaps(map,p.xy,(least+max(0.,gap)*(spread+extra))/box,size).r*smoothstep(-.35,-.12,gap);
+  }
+  // Dims direct sunlight only, so it never darkens ground already in shade.
+  float riderLight(vec3 at){
+    if(shadeOn<.5)return 1.;
+    float skim=0.;
+    #ifdef CUT_WALL
+      // The low sun skims the lip. Soften the shadow as it falls across the turn.
+      skim=grazing*smoothstep(1.35,4.25,distance(at,.5*(frontHub+rearHub)));
+    #endif
+    return 1.-shadeFrom(shadeMap,shadeMatrix,at,.008,.005,${R}.,.012*skim)*(1.-.45*skim);
+  }
+  // Faint on the ground, where it only sets the tires down, and clear in the air.
+  vec3 riderSky(vec3 at){
+    if(shadeOn<.5)return vec3(1.);
+    return 1.-vec3(1.,.95,.86)*mix(.38,.64,aloft)*min(1.,1.9*shadeFrom(skyShade,skyMatrix,at,.055,.03,256.,0.));
+  }
+`,G=(e,t)=>e.replace(`#include <lights_fragment_begin>`,`vec3 skyOpen=riderSky(${t});
+`+c.lights_fragment_begin.replaceAll(`RE_Direct( directLight`,`directLight.color*=riderLight(${t})*skyOpen;
+		RE_Direct( directLight`)).replace(`#include <lights_fragment_end>`,`
+    irradiance*=skyOpen;
+    #if defined( RE_IndirectSpecular )
+      radiance*=skyOpen;
+    #endif
+    #include <lights_fragment_end>`),K=e=>new _(e,e,{format:i,depthBuffer:!1,generateMipmaps:!0,minFilter:w}),q=class{bike;targets=[K(R),K(256)];camera=new d(-1.75,L,L,-1.75,6.25,9.75);clear=new m;centre=new T;standin;scene=new p;constructor(e){this.bike=e,this.standin=new I(e),this.scene.add(this.standin.mesh),this.scene.matrixWorldAutoUpdate=!1,U.shadeMap.value=this.targets[0].texture,U.skyShade.value=this.targets[1].texture}set on(e){U.shadeOn.value=+e}render(e,t,n,r,i){U.aloft.value=g.smoothstep(r,.05,.7),this.bike.updateMatrixWorld(),this.standin.pose(t);let a=this.bike.localToWorld(this.centre.set(0,-520,-330));i&&a.copy(i),H(n,z,B);let o=e.getRenderTarget(),s=e.getClearAlpha();e.getClearColor(this.clear),e.setClearColor(0,0);for(let[t,n]of[z,B].entries())this.camera.position.copy(a).addScaledVector(n,8),this.camera.lookAt(a),this.camera.updateMatrixWorld(),U[t?`skyMatrix`:`shadeMatrix`].value.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse),e.setRenderTarget(this.targets[t]),e.render(this.scene,this.camera);e.setRenderTarget(o),e.setClearColor(this.clear,s)}};function J(e,t,n,r=60){let i=new k().lookAt(e,new T,new T(0,1,0)).invert(),a=new T,o=new s;for(let e of n)o.expandByPoint(a.set(e.x,e.y,e.z).sub(t).applyMatrix4(i));let c=o.max.z+r,l=1.5;return{away:c,box:{left:o.min.x-l,right:o.max.x+l,bottom:o.min.y-l,top:o.max.y+l,near:.5,far:c-o.min.z+4}}}function Y({left:e,right:t,top:n,bottom:r},i,a){let o=[i,a/i],s=([i,a])=>Math.max((t-e)/i,(n-r)/a);for(let e=i;a/e<=i;e/=2)s([e,a/e])<s(o)&&(o=[e,a/e]);return o}function X(e,t,n,r,i){let a=e.shadow.camera,o={at:e.position.clone(),way:z.clone(),shape:[r,i/r],box:{left:a.left,right:a.right,top:a.top,bottom:a.bottom,near:a.near,far:a.far}},s;return c=>{if(c&&t&&!s){let a=t.clone().normalize(),{away:o,box:c}=J(a,e.target.position,n());s={at:e.target.position.clone().addScaledVector(a,o),way:a,box:c,shape:Y(c,r,i)}}let l=c&&s||o;return e.position.copy(l.at),e.updateMatrixWorld(),z.copy(l.way),Object.assign(a,l.box),a.updateProjectionMatrix(),l.shape}}export{W as a,U as i,X as n,z as o,q as r,G as s,J as t};

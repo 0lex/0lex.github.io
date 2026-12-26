@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" fill="none">
+  <defs>
+    <linearGradient id="fur" x1="0" x2="0.35" y1="0" y2="1"><stop stop-color="#f3b34f"/><stop offset="1" stop-color="#c98026"/></linearGradient>
+    <path id="face" d="M11 52 Q9 28 14 14 Q18 8 40 18 Q64 9 88 18 Q110 8 114 14 Q119 28 117 52 Q122 68 113 84 C102 101 84 107 64 107 C44 107 26 101 15 84 Q6 68 11 52Z"/>
+    <clipPath id="mask"><use href="#face"/></clipPath>
+    <g id="eye"><ellipse rx="15.5" ry="15.5" fill="#12101f"/><ellipse rx="13" ry="13" fill="#c3d79c"/><ellipse rx="9.5" ry="9.5" fill="#161322"/><circle cx="-4" cy="-7" r="3.6" fill="white"/><circle cx="4" cy="3" r="1.5" fill="white"/></g>
+  </defs>
+  <use href="#face" stroke="#181427" stroke-width="10"/><use href="#face" stroke="#ffedc8" stroke-width="6" fill="url(#fur)"/>
+  <g clip-path="url(#mask)">
+    <path d="M64 12V44M52 16Q55 26 54 35M76 16Q73 26 74 35" stroke="#b5752c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M4 72 20 70M124 72 108 70" stroke="#b5752c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 108Q34 74 64 72Q94 74 98 108Z" fill="#fff6e8"/>
+    <path d="M21 34Q18 25 21 18Q29 20 36 28Z M107 34Q110 25 107 18Q99 20 92 28Z" fill="#ffe9d6"/>
+  </g>
+  <use href="#eye" x="39" y="61"/><use href="#eye" x="89" y="61"/>
+  <path d="M59.5 74 Q64 72 68.5 74 Q68 77 64 80 Q60 77 59.5 74Z" fill="#c4705e"/>
+  <path d="M64 80V83M57 87.5Q60 84 64 84Q68 84 71 87.5" stroke="#171324" stroke-width="3" stroke-linecap="round"/>
+  <path d="M2 72 24 75M5 87 25 81M126 72 104 75M123 87 103 81" stroke="#ffe6bf" stroke-width="3" stroke-linecap="round"/>
+</svg>

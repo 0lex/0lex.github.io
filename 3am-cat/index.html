@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#10172e">
   <title>3 AM Cat · Christmas Mischief</title>
   <link rel="icon" href="./cat.svg">
-  <script type="module" crossorigin src="./assets/index-CVbbpAPK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bh1C5D6k.css">
+  <script type="module" crossorigin src="./assets/index-BSvyJps4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeEVyJM8.css">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -22,9 +22,9 @@
   <div id="shade"></div>
   <main id="hud" hidden>
     <section class="glass meter" aria-label="Mischief score">
-      <img src="./cat.svg" alt="">
+      <button id="avatar" aria-label="Change cat"><img src="./cat.svg" alt=""></button>
       <div><small>Mischief</small><strong id="score">0</strong><span> pts</span></div>
-      <div class="count"><svg><use href="#paw"/></svg><b id="count">0 / 32</b></div>
+      <div class="count"><svg><use href="#paw"/></svg><b id="count">0 / 37</b></div>
     </section>
     <div id="menu">
       <button class="glass" id="map" aria-label="House map"><svg><use href="#house"/></svg><span>Living room</span></button>
@@ -45,11 +45,11 @@
     <div id="hint" hidden><kbd>E</kbd><span></span></div>
     <div class="glass keys">
       <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span>
-      <span><kbd>E</kbd> Swat / Use</span><span><kbd>M</kbd> Meow</span>
+      <span><kbd>E</kbd> Swat / Use</span><span><kbd>M</kbd> Meow · hold to hiss</span>
     </div>
     <div id="touch">
       <div id="stick" class="glass"><div></div></div>
-      <button class="glass round" id="meow" aria-label="Meow">Meow</button>
+      <button class="glass round" id="meow" aria-label="Meow, hold to hiss">Meow</button>
       <button class="glass round" id="jump" aria-label="Jump"><svg><use href="#arrow"/></svg>Jump</button>
       <button class="glass round" id="action" aria-label="Swat or use"><svg><use href="#paw"/></svg><span>Swat</span></button>
     </div>
@@ -59,9 +59,10 @@
     <h2>Catnap</h2>
     <div id="stars" role="img" hidden></div>
     <p id="objective">Knock everything off the table, climb both curtains and the tree, then turn on the TV and smash it.</p>
-    <p id="guide">Walk through doors with WASD or arrows. Stop and press Space to jump to a nearby perch. Try the sofa, then the mantel! Press E to swat or use an object, M to meow. Use the litter box for a 90-second Zoomies run. Drag to look around and scroll to zoom.</p>
+    <p id="guide">Walk through doors with WASD or arrows. Stop and press Space to jump to a nearby perch. Try the sofa, then the mantel! Press E to swat or use an object, M to meow. Hold M to hiss. Use the litter box for a 90-second Zoomies run. Drag to look around and scroll to zoom.</p>
     <button id="resume">Resume</button>
     <button id="reset">Start over</button>
+    <button id="swap">Change cat</button>
     <button id="zoomies" hidden>Back to story</button>
     <p id="best"></p>
     <div id="saving" role="status"></div>
@@ -70,6 +71,24 @@
     <h2 id="mapTitle">House map</h2>
     <div id="places"></div>
     <button id="back">Back to game</button>
+  </dialog>
+  <dialog id="fighters" aria-labelledby="chooseTitle">
+    <h2 id="chooseTitle">Choose your cat</h2>
+    <div id="fighterCard" aria-live="polite">
+      <div id="fighterName"></div>
+      <div id="fighterTitle"></div>
+      <p id="fighterAbout"></p>
+    </div>
+    <div id="stats"></div>
+    <div id="lineup">
+      <div id="picker">
+        <button class="turn" id="prevCat" aria-label="Previous cat">‹</button>
+        <div id="roster"></div>
+        <button class="turn" id="nextCat" aria-label="Next cat">‹</button>
+      </div>
+      <button id="fight"><span></span></button>
+    </div>
+    <div id="finish" aria-hidden="true">Finish<br>the house!</div>
   </dialog>
   <div id="loader">
     <div class="mark"><img src="./cat.svg" alt=""><h1>3 AM <em>Cat</em></h1></div>

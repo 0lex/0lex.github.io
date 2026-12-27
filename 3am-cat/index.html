@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#10172e">
   <title>3 AM Cat · Christmas Mischief</title>
   <link rel="icon" href="./cat.svg">
-  <script type="module" crossorigin src="./assets/index-3gsk1Qzg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DeEVyJM8.css">
+  <script type="module" crossorigin src="./assets/index-CNbmN3rN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DF85Nriy.css">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -45,7 +46,7 @@
     <div id="hint" hidden><kbd>E</kbd><span></span></div>
     <div class="glass keys">
       <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span>
-      <span><kbd>E</kbd> Swat / Use</span><span><kbd>M</kbd> Meow · hold to hiss</span>
+      <span><kbd>E</kbd> Swat / Use</span><span><kbd>M</kbd> <em id="keysHold">Meow · hold to hiss</em></span>
     </div>
     <div id="touch">
       <div id="stick" class="glass"><div></div></div>
@@ -64,6 +65,7 @@
     <button id="reset">Start over</button>
     <button id="swap">Change cat</button>
     <button id="zoomies" hidden>Back to story</button>
+    <button id="chapter" hidden>Chapter 2</button>
     <p id="best"></p>
     <div id="saving" role="status"></div>
   </dialog>
@@ -90,6 +92,8 @@
     </div>
     <div id="finish" aria-hidden="true">Finish<br>the house!</div>
   </dialog>
+  <div id="opening" aria-hidden="true" hidden><small>Chapter 2</small><b>Giant Creature</b></div>
+  <div id="curtain" role="status" hidden><h2></h2><p></p><div class="track"><i></i></div></div>
   <div id="loader">
     <div class="mark"><img src="./cat.svg" alt=""><h1>3 AM <em>Cat</em></h1></div>
     <div class="track"><div id="bar"></div></div>

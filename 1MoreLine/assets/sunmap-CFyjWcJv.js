@@ -1,0 +1,1 @@
+import{D as e,_n as t,sr as n,tr as r,tt as i}from"./three.core-jb_Nv5bH.js";function a(a,o,s,c){let{map:l}=a;if(l&&(!c||l.width!==o||l.height!==s)&&(l.dispose(),a.map=null),a.mapSize.set(o,s),!c||a.map)return;let u=new n(o,s,{format:t}),d=u.depthTexture=new e(o,s,r);d.compareFunction=515,d.minFilter=d.magFilter=i,a.map=u}export{a as t};

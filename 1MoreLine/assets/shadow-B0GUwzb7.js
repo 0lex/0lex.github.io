@@ -1,0 +1,52 @@
+import{Hn as e,In as t,On as n,St as r,b as i,bt as a,ct as o,d as s,fn as c,h as l,kn as u,kt as d,lt as f,nt as p,o as m,ot as h,rr as g,s as _,sr as v,xn as y}from"./three.core-jb_Nv5bH.js";import{a as b,t as x}from"./BufferGeometryUtils-BI0Aavvy.js";import{B as S,C,F as w,f as T,j as E,k as D,o as O,v as k,z as A}from"./unreal-B2qIzD5o.js";import{a as j,i as M}from"./workshop-crFFHmb9.js";var N=[`frame`,`body`,`lowers`,`cranks`,`pedalLeft`,`pedalRight`,`handLeft`,`handRight`,...E?[`stay`]:[]],P=12,F=N.length+P,I={side:2,depthTest:!1,depthWrite:!1,transparent:!0,blending:5,blendEquation:104,blendSrc:201,blendDst:201,fragmentShader:`void main(){ gl_FragColor=vec4(1.,gl_FragCoord.z,0.,1.); }`};function L(){let t=[],n=(e,n)=>{let r=n.index?n.toNonIndexed():n;for(let e of Object.keys(r.attributes))e!==`position`&&r.deleteAttribute(e);r.setAttribute(`part`,new _(new Float32Array(r.attributes.position.count).fill(e),1)),t.push(r)},r=t=>{let r=N.indexOf(t);return{rod(e,t,a,o=a,s=6){let c=t.clone().sub(e),l=new i(o,a,c.length(),s,1,!0);l.applyQuaternion(new d().setFromUnitVectors(j(0,1,0),c.normalize()));let u=e.clone().lerp(t,.5);n(r,l.translate(u.x,u.y,u.z))},tube(e,t,i,a=1){n(r,M(e,t,i,6,a))},box(e,t,i,a){n(r,new m(t,i,a).translate(e.x,e.y,e.z))},wheel(t,i,a){let o=(e,i=0)=>n(r,e.rotateY(Math.PI/2).translate(t.x+i,t.y,t.z));if(o(new e(a,32,5,36)),o(new e(a-34,13,3,24)),this.rod(t.clone().add(j(-38)),t.clone().add(j(38)),21),i!==void 0){o(new y(66,80,20),i);for(let e=0;e<3;e++){let n=e*Math.PI/3;this.rod(t.clone().add(j(i,72*Math.cos(n),72*Math.sin(n))),t.clone().add(j(i,-72*Math.cos(n),-72*Math.sin(n))),4,4,3)}}}}},a=r(`frame`),o=E?r(`stay`):a,c=r(`body`),l=r(`lowers`),u=r(`cranks`),f=O.setup===`both`,[p,h,g,v,b,F,I,L]=[D.bb,D.rear,D.mast,D.seat,D.race,D.headTop,D.stem,D.clamp].map(e=>j(...e)),R=(e,t,n)=>e.clone().lerp(t,n),z=(e,t)=>e.clone().setX(t),{fork:B,bar:V,saddle:H}=T,U=T.tires.radius-32;a.rod(b,F,31,26,8),a.rod(R(F,b,.25),g,23,20),a.rod(R(b,F,.25),p,31,27),a.rod(p,g,18,17),a.rod(p.clone().add(j(-46)),p.clone().add(j(46)),22),a.rod(g,v,14);for(let e of[-1,1])o.tube([z(p,e*24),z(R(p,h,.5),e*50),z(h,e*68)],[14,11,10],4,1.4),o.tube([z(R(g,p,.1),e*12),z(R(g,h,.4),e*46),z(h,e*68)],[13,11,10],4,1.3);let W=H.tilt*Math.PI/180,G=(e,t)=>v.clone().add(j(0,t-e*Math.sin(W),e*Math.cos(W)));a.tube([G(-.55*H.length,8),G(-.45*H.length,10),G(-.05*H.length,10),G(.3*H.length,10),G(.42*H.length,8),G(.45*H.length,6)],[0,H.nose*.5,H.nose*.8,H.width*.47,H.width*.4,0],12,.36),o.box(h.clone().add(j(-52,60,-50)),23,46,46),o.rod(h.clone().add(j(-76)),h.clone().add(j(76)),12);for(let e of[-1,1])o.rod(p.clone().add(j(50,e*57)),h.clone().add(j(50,e*24)),4.5,4.5,4);o.wheel(h,-54,U);let K=(90-S(T,!0).head)*Math.PI/180,q=(e,t,n)=>j(e,t,-n).applyAxisAngle(j(1),K),J=B.a2c-A(B),Y=B.legs/2,X=-B.offset;c.rod(q(0,J-26,X),b,28,32,8),c.rod(b,R(b,F,.1),20),c.rod(R(I,q(0,0,X),.035),I.clone().add(q(0,24,0)),21),c.rod(I,L,20);let Z=w(V).map(e=>j(...e)),Q=j(...D.grip),$=j(...D.gripAxis),ee=new d().setFromAxisAngle(j(1),-C).multiply(k);for(let e of[-1,1]){let t=t=>t.clone().add(L).multiply(j(e,1,1)),n=(t,n,r)=>j(t,n,r).applyQuaternion(ee).add(Q).multiply(j(e,1,1));c.tube(Z.map(t),[16,14,12,11,11],7),c.rod(Q.clone().addScaledVector($,-70).multiply(j(e,1,1)),Q.clone().addScaledVector($,75).multiply(j(e,1,1)),16),(f||e>0)&&(c.rod(n(-95,-3,0),n(-100,-7,-34),13),c.rod(n(-88,-7,-30),n(-162,-6,-46),11),c.tube([n(-90,-8,-50),n(-60,-9,-50),n(-30,-9,-52)],[8,6,5],2));let i=r(e<0?`handLeft`:`handRight`);i.rod(j(-36,3,-6),j(36,3,-6),31,29,8),i.rod(j(0,22,22),j(13,14,96),33,28,8),c.rod(q(0,J-12,X),q(e*Y,J-14,0),26,21),c.rod(q(e*Y,170,0),q(e*Y,J,0),B.stanchion/2),l.rod(q(e*Y,20,0),q(e*Y,J-150,0),18.5,23),l.rod(q(e*Y,30,0),q(e*Y,0,0),18,15);let a=B.arch===`rear`?-1:1;l.tube([q(e*Y,J-175,0),q(e*Y*.92,U+50,a*28),q(e*Y*.5,U+66,a*34),q(0,U+68,a*34)],[17,13,12,12],4,.7);let o=T.cranks.q/2;u.tube([j((o-16)*e),j((o-10)*e,0,-D.crank*.3*e),j((o-8)*e,0,-D.crank*e)],[16,13,12],2);let s=r(e<0?`pedalLeft`:`pedalRight`);s.box(j(e*(D.pedal-o)),T.pedals.width,T.pedals.height,T.pedals.length),s.rod(j(-6*e),j(e*20),8)}u.rod(j(-72),j(72),11),n(N.indexOf(`cranks`),new y(40,58,20).rotateY(Math.PI/2).translate(50,0,0));for(let e=0;e<5;e++){let t=2*Math.PI*e/5;u.rod(j(50),j(50,47*Math.cos(t),47*Math.sin(t)),7,7,3)}l.rod(j(-Y-20),j(Y+20),13),f&&l.box(q(-52,60,-52),23,48,31),l.wheel(j(),f?-50:void 0,U);for(let e=0;e<P;e++)n(N.length+e,new s(1,1,2,6));return x(t)}var R=class{mesh;triangles;matrices=Array.from({length:F},()=>new o);bare={value:0};at=new g;along=new g;size=new g;turn=new d;follow;constructor(e){let t=L();this.triangles=t.attributes.position.count/3,this.mesh=new f(t,new u({...I,uniforms:{matrices:{value:this.matrices},bare:this.bare},vertexShader:`
+        attribute float part; uniform mat4 matrices[${F}]; uniform float bare;
+        void main(){
+          gl_Position=projectionMatrix*viewMatrix*matrices[int(part+.5)]*vec4(position,1.);
+          if(bare>.5 && (part>${N.length}.-.5 || abs(part-${N.indexOf(`handLeft`)}.5)<.6))gl_Position=vec4(2.,2.,2.,1.);
+        }
+      `})),this.mesh.frustumCulled=!1,this.follow=N.map((t,n)=>{let r=e.getObjectByName(t);if(!r)throw Error(`The bike has no part called `+t);return[r,this.matrices[n]]})}limb(e,t,n,r){let i=t.distanceTo(n);this.at.lerpVectors(t,n,.5),this.turn.setFromUnitVectors(a.DEFAULT_UP,this.along.subVectors(n,t).divideScalar(i||1)),this.matrices[N.length+e].compose(this.at,this.turn,this.size.set(r,(i+1.5*r)/3,r))}pose(e){for(let e=0;e<this.follow.length;e++){let[t,n]=this.follow[e];e>5&&t.updateWorldMatrix(!0,!1),n.copy(t.matrixWorld)}this.limb(0,e.head,e.eye,.135),this.limb(1,e.neck,e.chest,.14),this.limb(2,e.chest,e.pelvis,.135),this.limb(3,e.shoulders[0],e.shoulders[1],.075);for(let t=0;t<2;t++)this.limb(4+4*t,e.hips[t],e.knees[t],.085),this.limb(5+4*t,e.knees[t],e.ankles[t],.06),this.limb(6+4*t,e.shoulders[t],e.elbows[t],.062),this.limb(7+4*t,e.elbows[t],e.wrists[t],.05)}},z=1.75,B=1024,V=new g(0,1,0),H=new g,U={ahead:.5,aside:.6};function W(e,t,n){let r=Math.sin(e),i=-Math.cos(e),a=Math.hypot(t.x,t.z)||1,o=(r*t.x+i*t.z)/a,s=(r*t.z-i*t.x)/a,c=h.smoothstep(o,-.35,.45),l=U.ahead*c,u=-U.aside*c*h.clamp(2*s,-1,1);return n.set(-r*l+i*u,1,-i*l-r*u).normalize()}var G={shadeMap:{value:null},shadeMatrix:{value:new o},skyShade:{value:null},skyMatrix:{value:new o},shadeOn:{value:0},aloft:{value:0},grazing:{value:0}},K=`
+  uniform sampler2D shadeMap,skyShade; uniform mat4 shadeMatrix,skyMatrix; uniform float shadeOn,aloft,grazing;
+  vec2 shadeTaps(sampler2D map,vec2 uv,float r,float size){
+    vec2 sum=vec2(0.);
+    float lod=max(0.,log2(r*size*.55));
+    for(int i=0;i<14;i++){
+      float a=float(i)*2.39996;
+      vec2 q=uv+r*sqrt((float(i)+.5)/14.)*vec2(cos(a),sin(a));
+      if(min(min(q.x,q.y),min(1.-q.x,1.-q.y))>.005)sum+=textureLod(map,q,lod).rg;
+    }
+    return sum/14.;
+  }
+  // spread is how fast the edge softens per metre, least its width at a touch.
+  float shadeFrom(sampler2D map,mat4 m,vec3 at,float spread,float least,float size,float extra){
+    vec3 p=(m*vec4(at,1.)).xyz*.5+.5;
+    float box=${(2*z).toFixed(2)},far=max(0.,p.z*box)*spread/box;
+    if(max(abs(p.x-.5),abs(p.y-.5))>.5+far||p.z<0.)return 0.;
+    vec2 seen=shadeTaps(map,p.xy,max(far*.6,least/box),size);
+    if(seen.r<.002)return 0.;
+    // Ground nearer to the light than the bike gets no shadow of it.
+    float gap=(p.z-seen.g/seen.r)*box;
+    return shadeTaps(map,p.xy,(least+max(0.,gap)*(spread+extra))/box,size).r*smoothstep(-.35,-.12,gap);
+  }
+  // Dims direct sunlight only, so it never darkens ground already in shade.
+  float riderLight(vec3 at){
+    if(shadeOn<.5)return 1.;
+    float skim=0.;
+    #ifdef CUT_WALL
+      // The low sun skims the lip. Soften the shadow as it falls across the turn.
+      skim=grazing*smoothstep(1.35,4.25,distance(at,.5*(frontHub+rearHub)));
+    #endif
+    return 1.-shadeFrom(shadeMap,shadeMatrix,at,.008,.005,${B}.,.012*skim)*(1.-.45*skim);
+  }
+  // Faint on the ground, where it only sets the tires down, and clear in the air.
+  vec3 riderSky(vec3 at){
+    if(shadeOn<.5)return vec3(1.);
+    return 1.-vec3(1.,.95,.86)*mix(.38,.64,aloft)*min(1.,1.9*shadeFrom(skyShade,skyMatrix,at,.055,.03,256.,0.));
+  }
+`,q=(e,t)=>e.replace(`#include <lights_fragment_begin>`,`vec3 skyOpen=riderSky(${t});
+`+b.lights_fragment_begin.replaceAll(`RE_Direct( directLight`,`directLight.color*=riderLight(${t})*skyOpen;
+		RE_Direct( directLight`)).replace(`#include <lights_fragment_end>`,`
+    irradiance*=skyOpen;
+    #if defined( RE_IndirectSpecular )
+      radiance*=skyOpen;
+    #endif
+    #include <lights_fragment_end>`),J=e=>new v(e,e,{format:c,depthBuffer:!1,generateMipmaps:!0,minFilter:p}),Y=class{bike;targets=[J(B),J(256)];camera=new r(-1.75,z,z,-1.75,6.25,9.75);clear=new l;centre=new g;standin;scene=new n;seen=new n;constructor(e){this.bike=e,this.standin=new R(e),this.scene.add(this.standin.mesh),this.scene.matrixWorldAutoUpdate=this.seen.matrixWorldAutoUpdate=!1,G.shadeMap.value=this.targets[0].texture,G.skyShade.value=this.targets[1].texture}twins=[];set on(e){G.shadeOn.value=+e}render(e,n,r,i,a,o){G.aloft.value=h.smoothstep(i,.05,.7),this.bike.updateMatrixWorld(),this.standin.pose(n);let s=this.bike.localToWorld(this.centre.set(0,-520,-330));a&&s.copy(a),W(r,V,H);let c=e.getRenderTarget(),l=e.getClearAlpha();e.getClearColor(this.clear),e.setClearColor(0,0);for(let[n,r]of[V,H].entries()){if(this.camera.position.copy(s).addScaledVector(r,8),this.camera.lookAt(s),this.camera.updateMatrixWorld(),G[n?`skyMatrix`:`shadeMatrix`].value.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse),e.setRenderTarget(this.targets[n]),this.standin.bare.value=+(!!o&&!n),e.render(this.scene,this.camera),!o||n)continue;(this.twins.length!==o.parts.size||this.twins.some(([e])=>e.parent!==o.mesh))&&(this.seen.clear(),this.twins=[...o.parts.values()].map(({mesh:e})=>{let n=new t(e.geometry,e.userData.shadow);return n.bind(e.skeleton,e.bindMatrix),n.matrixWorldAutoUpdate=!1,n.matrixWorld=e.matrixWorld,n.frustumCulled=!1,this.seen.add(n),[e,n]}));let i=e.autoClear;e.autoClear=!1,e.render(this.seen,this.camera),e.autoClear=i}e.setRenderTarget(c),e.setClearColor(this.clear,l)}};export{q as a,V as i,G as n,I as o,K as r,Y as t};
